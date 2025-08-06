@@ -1,0 +1,426 @@
+/* --- Fuentes y Variables Globales --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-bg: #F7F8FA;
+    --sidebar-bg: #FFFFFF;
+    --text-primary: #344054;
+    --text-secondary: #667085;
+    --border-color: #EAECF0;
+    --accent-color: #344054;
+    --status-confirmed-bg: #ECFDF3;
+    --status-confirmed-text: #027A48;
+    --status-pending-bg: #FFFAEB;
+    --status-pending-text: #B54708;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+}
+
+/* --- Layout Principal --- */
+.medpanel-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Barra Lateral (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+}
+
+.sidebar-header {
+    padding: 0 1rem;
+    margin-bottom: 2rem;
+}
+
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 1rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-nav li a:hover {
+    background-color: var(--primary-bg);
+}
+
+.sidebar-nav li.active a {
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* --- Cabecera Principal (Header) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: #fff;
+    width: 320px;
+}
+
+.search-bar svg {
+    color: var(--text-secondary);
+    margin-right: 8px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+/* --- Componente de Switch --- */
+.switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.available-text {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.switch input { display: none; }
+.slider {
+    width: 44px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 34px;
+    cursor: pointer;
+    position: relative;
+    transition: .4s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+input:checked + .slider { background-color: var(--accent-color); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* --- Contenedor de Citas (Appointments) --- */
+.appointments-container {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.appointments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.schedule-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.schedule-title h2 {
+    margin: 0;
+}
+
+.view-toggle button {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    background-color: #fff;
+    cursor: pointer;
+}
+.view-toggle button:first-child { border-radius: 8px 0 0 8px; }
+.view-toggle button:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+.view-toggle button.active {
+    background-color: var(--primary-bg);
+    font-weight: 500;
+}
+
+.new-appointment-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.date-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.date-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.date-nav h3 { margin: 0; font-size: 1.1rem; }
+.date-nav button { background: none; border: none; cursor: pointer; }
+
+.time-filters {
+    display: flex;
+    gap: 8px;
+}
+.time-filters button, .time-filters select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #fff;
+    font-weight: 500;
+}
+
+/* --- Tabla de Citas --- */
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.appointments-table th, .appointments-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.appointments-table th {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.patient-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.patient-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+.status-confirmed {
+    background-color: var(--status-confirmed-bg);
+    color: var(--status-confirmed-text);
+}
+.status-pending {
+    background-color: var(--status-pending-bg);
+    color: var(--status-pending-text);
+}
+.actions-cell .icon-button {
+    font-size: 1.1rem;
+    margin-right: 8px;
+}
+
+/* --- ESTILOS ADICIONALES PARA LA PÁGINA "HOME" --- */
+
+.main-view-area {
+    flex-grow: 1;
+    height: 100%;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.dashboard-card {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.card-header span {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.card-list li span:first-child {
+    color: var(--text-secondary);
+}
+
+.patient-list li {
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.patient-list img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.patient-list h4, .patient-list p {
+    margin: 0;
+}
+
+.patient-list h4 {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.patient-list p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.referral-list .count-badge {
+    background-color: var(--primary-bg);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.review-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-card-body h4, .review-card-body p {
+    margin: 0;
+}
+
+.review-card-body p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.view-all-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    margin-top: auto; /* Empuja el botón al fondo de la tarjeta */
+}

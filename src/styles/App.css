@@ -1,0 +1,25 @@
+/* ======================================= */
+/*          ESTILOS DEL LAYOUT             */
+/* ======================================= */
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #F7F8FA; /* Color de fondo general */
+}
+
+.app-layout {
+  /* 1. Convierte el contenedor en un layout Flexbox */
+  display: flex;
+
+  /* 2. Asegura que el layout ocupe al menos toda la altura de la pantalla */
+  min-height: 100vh;
+}
+
+.main-content {
+  /* 3. Le dice a esta sección que crezca y ocupe todo el espacio sobrante */
+  flex-grow: 1;
+
+  /* 4. Añade un poco de espacio interno para que el contenido no se pegue a los bordes */
+  padding: 2rem;
+}

@@ -1,0 +1,183 @@
+
+:root {
+    --primary-text: #344054;
+    --secondary-text: #667085;
+    --border-color: #EAECF0;
+    --background-light: #F7F8FA;
+    --background-white: #FFFFFF;
+    --button-dark: #344054;
+}
+
+/* --- Contenedor Principal --- */
+.profile-page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family: sans-serif;
+}
+
+/* --- Cabecera del Perfil --- */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.profile-avatar-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+.profile-name-group h2 {
+    margin: 0 0 4px 0;
+    color: var(--primary-text);
+}
+.profile-name-group p {
+    margin: 0 0 8px 0;
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+.license-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--background-light);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+.save-changes-btn {
+    background-color: var(--button-dark);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* --- Estilo Base de las Tarjetas --- */
+.profile-card {
+    background-color: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.card-title {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.1rem;
+    color: var(--primary-text);
+}
+
+/* --- Tarjeta de Información Personal --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.info-field label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.info-value {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-light);
+    font-weight: 500;
+}
+
+/* --- Tarjeta de Disponibilidad --- */
+.availability-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+.availability-row input {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    width: 100px;
+    text-align: center;
+}
+.add-hours-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: var(--primary-text);
+    cursor: pointer;
+    margin-top: 1rem;
+}
+.icon-btn {
+    background: none; border: none; cursor: pointer; color: var(--secondary-text); font-size: 1.2rem;
+}
+
+/* --- Tarjeta de Documentos --- */
+.dropzone {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--background-light);
+    color: var(--secondary-text);
+    margin-bottom: 1rem;
+}
+.dropzone svg {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.dropzone p { margin: 0; }
+.dropzone span { color: var(--primary-text); font-weight: 600; cursor: pointer;}
+.file-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 500;
+}
+.file-list-item .file-icon { font-size: 1.5rem; }
+.file-list-item .icon-btn { margin-left: auto; }
+
+/* --- Tarjeta de Fotos --- */
+.photo-upload-area {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--secondary-text);
+    margin-bottom: 1rem;
+}
+.photo-upload-area svg { font-size: 1.5rem; }
+.photo-upload-area p { margin: 0.5rem 0 0 0; }
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+.photo-placeholder {
+    height: 120px;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-text);
+    font-weight: 500;}

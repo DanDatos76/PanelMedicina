@@ -1,0 +1,35 @@
+.sidebar {
+  width: 220px;
+  background-color: #f1f5f9;
+  padding: 1.5rem;
+  border-right: 1px solid #e2e8f0;
+  box-sizing: border-box;
+  height: 100vh;
+}
+
+.sidebar .logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  color: #1e293b;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  color: #334155;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sidebar li:hover {
+  color: #1e293b;
+}

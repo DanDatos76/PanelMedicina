@@ -1,0 +1,99 @@
+/* Estilos para la página HomePage y el contenido específico de las tarjetas */
+
+.home-page-grid {
+    display: grid;
+    /* Columnas flexibles que se adaptan al tamaño de la pantalla */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Estilos genéricos para las listas dentro de las tarjetas */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list li {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.list-item-space-between {
+    justify-content: space-between;
+}
+
+/* Estilos específicos para el contenido de las tarjetas */
+
+/* Tarjeta de Citas */
+.time-tag {
+    background-color: #F7F8FA;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-right: 12px;
+    font-size: 0.85rem;
+    color: #667085;
+}
+
+/* Tarjeta de Pacientes */
+.patient-list h4, .patient-list p {
+    margin: 0;
+}
+.patient-list p {
+    font-size: 0.8rem;
+    color: #667085;
+}
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+/* Tarjeta de Referidos */
+.count-badge {
+    background-color: #F7F8FA;
+    border-radius: 16px;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #667085;
+}
+
+/* Tarjeta de Reseñas */
+.review-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.review-content h4, .review-content p {
+    margin: 0;
+}
+.review-content p {
+    margin-top: 0.25rem;
+    color: #667085;
+    font-size: 0.9rem;
+    flex-grow: 1; /* Empuja el botón hacia abajo */
+}
+.review-button {
+    background-color: #344054;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    margin-top: 1rem;
+}
+.review-button:hover {
+    background-color: #4a5a75;
+}

@@ -1,0 +1,48 @@
+.sidebar {
+    width: 260px; /* Ancho fijo para la barra lateral */
+    background-color: #FFFFFF;
+    border-right: 1px solid #EAECF0;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+
+    /* IMPORTANTE: Evita que la barra lateral se encoja */
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    margin-bottom: 2rem;
+}
+
+.sidebar-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #344054;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: block;
+    padding: 12px 1rem;
+    text-decoration: none;
+    color: #667085;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-nav li a:hover {
+    background-color: #F7F8FA;
+}
+
+/* Estilo para el enlace activo */
+.sidebar-nav li.active a {
+    background-color: #F7F8FA;
+    color: #344054;
+    font-weight: 600;
+}

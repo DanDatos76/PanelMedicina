@@ -1,0 +1,137 @@
+/* --- Variables de Color para fácil personalización --- */
+:root {
+    --primary-text: #344054;
+    --secondary-text: #667085;
+    --border-color: #EAECF0;
+    --background-white: #FFFFFF;
+    --button-dark: #344054;
+}
+
+/* --- Contenedor Principal --- */
+.patients-container {
+    background-color: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    font-family: sans-serif;
+}
+
+/* --- Cabecera --- */
+.patients-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.patients-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    color: var(--primary-text);
+}
+.add-patient-btn {
+    background-color: var(--button-dark);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* --- Filtros --- */
+.filter-controls {
+    margin-bottom: 1.5rem;
+}
+.sort-by-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--background-white);
+    font-weight: 500;
+    color: var(--primary-text);
+}
+
+/* --- Tabla --- */
+.patients-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+.patients-table th, .patients-table td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+.patients-table th {
+    color: var(--secondary-text);
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+.patients-table td {
+    color: var(--primary-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Celdas especiales */
+.patient-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.patient-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.patient-name {
+    font-weight: 600;
+}
+.patient-id {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+}
+.contact-info .contact-phone {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+}
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--secondary-text);
+}
+
+/* --- Paginación --- */
+.pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+.pagination-controls {
+    display: flex;
+    gap: 4px;
+}
+.pagination-controls button {
+    background-color: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.pagination-controls button.active {
+    background-color: var(--button-dark);
+    color: white;
+    border-color: var(--button-dark);
+}
